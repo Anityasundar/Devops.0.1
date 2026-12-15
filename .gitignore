@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Backup files
+*_backup.*
+*.bak
+
+# Terraform working directory
+**/.terraform/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Private keys
+*.pem
+*.key
