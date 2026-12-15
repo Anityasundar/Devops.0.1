@@ -12,10 +12,10 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing Python backend syntax...'
-                sh 'python3 -m py_compile backend/app.py'
+                sh 'python3 -m py_compile Compose/threeTireApplication/backend/app.py'
 
                 echo 'Testing JavaScript frontend syntax...'
-                sh 'node --check frontend/script.js'
+                sh 'node --check Compose/threeTireApplication/frontend/script.js'
 
                 echo 'All syntax tests passed!'
             }
