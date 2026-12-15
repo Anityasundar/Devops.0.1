@@ -1,9 +1,7 @@
-
 pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -31,6 +29,28 @@ pipeline {
                 sh 'docker build -t chinuvalentine/three-tier-backend:${BUILD_NUMBER} Compose/threeTireApplication/backend'
             }
         }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKERHUB_USER',
+                        passwordVariable: 'DOCKERHUB_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        echo "$DOCKERHUB_PASSWORD" | docker login \
+                            --username "$DOCKERHUB_USER" \
+                            --password-stdin
+
+                        docker push chinuvalentine/three-tier-frontend:${BUILD_NUMBER}
+                        docker push chinuvalentine/three-tier-backend:${BUILD_NUMBER}
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 }
-
