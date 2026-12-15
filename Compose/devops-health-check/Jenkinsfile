@@ -7,26 +7,40 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
+        stage('Install Dependencies') {
+            steps {
+                dir('Compose/devops-health-check') {
+                    sh '''
+                        python3 -m venv "$WORKSPACE/.venv-ci"
+                        "$WORKSPACE/.venv-ci/bin/python" -m pip install -r requirements.txt
+                    '''
+                }
+            }
+        }
+
         stage('Test') {
             steps {
-                sh '''
-                    python3 -m unittest discover -s tests -v
-                '''
+                dir('Compose/devops-health-check') {
+                    sh '''
+                        "$WORKSPACE/.venv-ci/bin/python" -m unittest discover -s tests -v
+                    '''
+                }
             }
         }
 
         stage('Docker Build') {
             steps {
-                sh '''
-                    docker build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} .
-                '''
+                dir('Compose/devops-health-check') {
+                    sh '''
+                        docker build -t ${DOCKER_IMAGE}:${BUILD_NUMBER} .
+                    '''
+                }
             }
         }
 
@@ -56,10 +70,8 @@ pipeline {
         success {
             echo 'CI pipeline completed successfully!'
         }
-
         failure {
             echo 'CI pipeline failed. Check the console output.'
         }
     }
 }
-
