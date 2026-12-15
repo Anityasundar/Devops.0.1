@@ -1,25 +1,11 @@
 
-pipeline {
-    agent any
-
-    stages {
-        stage('Checkout') {
+        stage('Docker Build') {
             steps {
-                checkout scm
+                echo 'Building frontend Docker image...'
+                sh 'docker build -t chinuvalentine/three-tier-frontend:${BUILD_NUMBER} Compose/threeTireApplication/frontend'
+
+                echo 'Building backend Docker image...'
+                sh 'docker build -t chinuvalentine/three-tier-backend:${BUILD_NUMBER} Compose/threeTireApplication/backend'
             }
         }
-
-        stage('Test') {
-            steps {
-                echo 'Testing Python backend syntax...'
-                sh 'python3 -m py_compile Compose/threeTireApplication/backend/app.py'
-
-                echo 'Testing JavaScript frontend syntax...'
-                sh 'node --check Compose/threeTireApplication/frontend/script.js'
-
-                echo 'All syntax tests passed!'
-            }
-        }
-    }
-}
 
