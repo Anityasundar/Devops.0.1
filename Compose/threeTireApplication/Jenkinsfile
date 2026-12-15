@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -7,5 +8,18 @@ pipeline {
                 checkout scm
             }
         }
+
+        stage('Test') {
+            steps {
+                echo 'Testing Python backend syntax...'
+                sh 'python3 -m py_compile backend/app.py'
+
+                echo 'Testing JavaScript frontend syntax...'
+                sh 'node --check frontend/script.js'
+
+                echo 'All syntax tests passed!'
+            }
+        }
     }
 }
+
