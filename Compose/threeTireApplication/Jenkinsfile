@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        EC2_HOST = '51.20.124.232'
+        EC2_USER = 'ubuntu'
+    }
+
     stages {
         stage('Checkout') {
             steps {

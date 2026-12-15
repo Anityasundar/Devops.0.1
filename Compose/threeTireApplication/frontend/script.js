@@ -1,5 +1,5 @@
 
-const API_URL = "http://13.61.144.254:5000";
+const API_URL = "/api";
 
 const employeeTable = document.getElementById("employeeTable");
 const message = document.getElementById("message");
