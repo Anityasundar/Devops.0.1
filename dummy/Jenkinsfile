@@ -141,6 +141,29 @@ pipeline {
                 '''
             }
         }
+
+        stage('Test EC2 SSH') {
+            steps {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'ec2-ssh',
+                        keyFileVariable: 'EC2_KEY',
+                        usernameVariable: 'EC2_USER'
+                    )
+                ]) {
+                    sh '''
+                        set -e
+
+                        ssh -i "$EC2_KEY" \
+                            -o BatchMode=yes \
+                            -o StrictHostKeyChecking=accept-new \
+                            -o ConnectTimeout=10 \
+                            "$EC2_USER@13.61.151.15" \
+                            "whoami && docker --version"
+                    '''
+                }
+            }
+        }
     }
 
     post {
