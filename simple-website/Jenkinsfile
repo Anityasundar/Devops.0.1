@@ -1,12 +1,13 @@
-
 pipeline {
     agent any
 
     environment {
         IMAGE_NAME = 'chinuvalentine/simple-website'
+        LIVE_DIR = '/mnt/c/Users/91635/OneDrive/Desktop/Devops/Devops0.1/Devops.0.1/simple-website-live'
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -17,6 +18,8 @@ pipeline {
             steps {
                 dir('simple-website') {
                     sh '''
+                        set -e
+
                         test -s Dockerfile
                         test -s index.html
                         test -s learning.html
@@ -32,6 +35,8 @@ pipeline {
             steps {
                 dir('simple-website') {
                     sh '''
+                        set -e
+
                         docker build \
                           -t $IMAGE_NAME:$BUILD_NUMBER \
                           -t $IMAGE_NAME:latest .
@@ -50,6 +55,8 @@ pipeline {
                     )
                 ]) {
                     sh '''
+                        set -e
+
                         echo "$DOCKERHUB_TOKEN" | docker login \
                           --username "$DOCKERHUB_USER" \
                           --password-stdin
@@ -62,6 +69,30 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy Website') {
+            steps {
+                dir('simple-website') {
+                    sh '''
+                        set -e
+
+                        echo "Starting website deployment..."
+
+                        test -s index.html
+                        test -s learning.html
+                        test -s style.css
+                        test -d "$LIVE_DIR"
+
+                        cp -f index.html "$LIVE_DIR/"
+                        cp -f learning.html "$LIVE_DIR/"
+                        cp -f style.css "$LIVE_DIR/"
+
+                        echo "Website deployed successfully!"
+
+                        ls -l "$LIVE_DIR"
+                    '''
+                }
+            }
+        }
     }
 }
-
