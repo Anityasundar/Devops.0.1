@@ -1,0 +1,115 @@
+
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'chinuvalentine/dummy-portfolio'
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Validate Website') {
+            steps {
+                dir('dummy') {
+                    sh '''
+                        set -e
+
+                        test -s index.html
+                        test -s css/style.css
+                        test -s js/script.js
+                        test -s assets/images/hero-background.avif
+                        test -s Dockerfile
+
+                        echo "Website validation successful"
+                    '''
+                }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                dir('dummy') {
+                    sh '''
+                        set -e
+
+                        docker build \
+                          -t $IMAGE_NAME:$BUILD_NUMBER \
+                          -t $IMAGE_NAME:latest .
+                    '''
+                }
+            }
+        }
+
+        stage('Test Docker Image') {
+            steps {
+                sh '''
+                    set -e
+
+                    CONTAINER="dummy-test-$BUILD_NUMBER"
+
+                    cleanup() {
+                        docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+                    }
+
+                    trap cleanup EXIT
+
+                    docker run -d \
+                      --name "$CONTAINER" \
+                      -p 127.0.0.1:18091:80 \
+                      $IMAGE_NAME:$BUILD_NUMBER
+
+                    sleep 3
+
+                    curl -fsS http://localhost:18091/ > /dev/null
+                    curl -fsS http://localhost:18091/css/style.css > /dev/null
+                    curl -fsS http://localhost:18091/js/script.js > /dev/null
+                    curl -fsS http://localhost:18091/assets/images/hero-background.avif > /dev/null
+
+                    echo "Docker image test successful"
+                '''
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKERHUB_USER',
+                        passwordVariable: 'DOCKERHUB_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set -e
+
+                        echo "$DOCKERHUB_TOKEN" | docker login \
+                          --username "$DOCKERHUB_USER" \
+                          --password-stdin
+
+                        docker push $IMAGE_NAME:$BUILD_NUMBER
+                        docker push $IMAGE_NAME:latest
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Portfolio CI pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check the Jenkins console output.'
+        }
+    }
+}
+
