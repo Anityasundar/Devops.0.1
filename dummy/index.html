@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevOps Engineer portfolio showcasing cloud, automation, Docker, Jenkins and AWS projects.">
+    <title>DevOps Portfolio | Your Name</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#home" class="logo">Dev<span>Ops.</span></a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="nav-links">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero section" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <p class="eyebrow">
+                        <span class="status-dot"></span>
+                        AVAILABLE FOR OPPORTUNITIES
+                    </p>
+
+                    <p class="intro">Hello, I'm</p>
+                    <h1>Your Name<span>.</span></h1>
+
+                    <h2>DevOps Engineer</h2>
+
+                    <p class="hero-description">
+                        I build, automate and deploy reliable applications
+                        using cloud infrastructure, containers and CI/CD
+                        pipelines.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+                        <a href="#contact" class="btn btn-outline">Contact Me</a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span>devops@portfolio:~</span>
+                        </div>
+
+                        <div class="terminal-body">
+                            <p><span class="terminal-green">$</span> whoami</p>
+                            <p class="terminal-output">DevOps Engineer</p>
+
+                            <p><span class="terminal-green">$</span> skills --list</p>
+                            <p class="terminal-output">AWS, Docker, Jenkins, Linux</p>
+                            <p class="terminal-output">Terraform, Git, Kubernetes</p>
+
+                            <p><span class="terminal-green">$</span> systemctl status career</p>
+                            <p class="terminal-success">● Active and running</p>
+
+                            <p><span class="terminal-green">$</span> <span class="cursor">_</span></p>
+                        </div>
+                    </div>
+
+                    <div class="floating-card">
+                        <span>⚙</span>
+                        <div>
+                            <strong>Automation</strong>
+                            <small>Build. Deploy. Repeat.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section about-section" id="about">
+            <div class="container">
+                <p class="section-label">01 / ABOUT ME</p>
+                <h2 class="section-title">Turning infrastructure into <span>automation.</span></h2>
+
+                <div class="about-grid">
+                    <div>
+                        <p class="about-text">
+                            I'm a technology enthusiast focused on DevOps,
+                            cloud infrastructure and automation. I enjoy
+                            solving deployment challenges and building
+                            repeatable workflows.
+                        </p>
+
+                        <p class="about-text">
+                            My learning approach is hands-on: building
+                            applications, containerizing them, creating
+                            CI/CD pipelines and deploying workloads to
+                            cloud infrastructure.
+                        </p>
+                    </div>
+
+                    <div class="about-stats">
+                        <div class="stat-card">
+                            <strong>CI/CD</strong>
+                            <span>Pipeline Automation</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>Cloud</strong>
+                            <span>Infrastructure</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>Docker</strong>
+                            <span>Containerization</span>
+                        </div>
+                        <div class="stat-card">
+                            <strong>IaC</strong>
+                            <span>Infrastructure as Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section" id="skills">
+            <div class="container">
+                <p class="section-label">02 / TECHNICAL SKILLS</p>
+                <h2 class="section-title">Tools I work <span>with.</span></h2>
+
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-icon">☁</div>
+                        <h3>Cloud</h3>
+                        <p>AWS · EC2 · EBS · IAM</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">◈</div>
+                        <h3>Containers</h3>
+                        <p>Docker · Docker Compose</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">⚙</div>
+                        <h3>CI/CD</h3>
+                        <p>Jenkins · GitHub</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">⌘</div>
+                        <h3>Infrastructure</h3>
+                        <p>Terraform · Linux</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">⎈</div>
+                        <h3>Orchestration</h3>
+                        <p>Kubernetes</p>
+                    </article>
+
+                    <article class="skill-card">
+                        <div class="skill-icon">⌁</div>
+                        <h3>Programming</h3>
+                        <p>Python · Bash · Git</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section projects-section" id="projects">
+            <div class="container">
+                <p class="section-label">03 / PROJECTS</p>
+                <h2 class="section-title">Things I've <span>built.</span></h2>
+
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 01</div>
+                        <h3>Automated Website Deployment</h3>
+                        <p>
+                            A static website packaged with Docker and deployed
+                            through a Jenkins CI/CD pipeline to AWS EC2.
+                        </p>
+                        <div class="tags">
+                            <span>Docker</span><span>Jenkins</span>
+                            <span>AWS</span><span>Nginx</span>
+                        </div>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            View source ↗
+                        </a>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 02</div>
+                        <h3>Three-Tier Application</h3>
+                        <p>
+                            A multi-container application with a frontend,
+                            backend API and MySQL database connected through
+                            Docker networking.
+                        </p>
+                        <div class="tags">
+                            <span>Docker</span><span>Flask</span>
+                            <span>MySQL</span><span>Networking</span>
+                        </div>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            View source ↗
+                        </a>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-number">PROJECT 03</div>
+                        <h3>Cloud Infrastructure</h3>
+                        <p>
+                            Hands-on AWS infrastructure management using
+                            Terraform, EC2 and EBS resources.
+                        </p>
+                        <div class="tags">
+                            <span>AWS</span><span>Terraform</span>
+                            <span>EC2</span><span>EBS</span>
+                        </div>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="project-link">
+                            View source ↗
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <div class="container contact-container">
+                <p class="section-label">04 / CONTACT</p>
+                <h2 class="section-title">Let's build something <span>great.</span></h2>
+                <p class="contact-description">
+                    Have an opportunity or want to discuss DevOps and cloud
+                    technologies? Send me a message.
+                </p>
+
+                <form id="contact-form" class="contact-form">
+                    <label for="name">Your name</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" required>
+
+                    <label for="email">Your email</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5"
+                              placeholder="Write your message..." required></textarea>
+
+                    <button type="submit" class="btn btn-primary">
+                        Send Message ↗
+                    </button>
+
+                    <p id="form-status" class="form-status" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#home" class="logo">Dev<span>Ops.</span></a>
+            <p>Designed and built with HTML, CSS and JavaScript.</p>
+            <p>© <span id="year"></span> Your Name. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

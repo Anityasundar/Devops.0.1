@@ -8,7 +8,7 @@ main = Blueprint("main", __name__)
 @main.route("/", methods=["GET"])
 def home():
     return jsonify({
-        "application": "DevOps Health Check API",
+        "application": "DevOps Engieer Health Check API from github",
         "version": "1.0",
         "message": "Application is running"
     }), 200
