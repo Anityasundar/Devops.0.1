@@ -1,0 +1,21 @@
+
+apiVersion: v1
+
+kind: PersistentVolumeClaim
+
+metadata:
+  name: pvc-new
+  namespace: portfolio
+
+spec:
+  storageClassName: ""
+
+  accessModes:
+    - ReadWriteOnce
+
+  resources:
+    requests:
+      storage: 1Gi
+
+  volumeName: pv-new
+
