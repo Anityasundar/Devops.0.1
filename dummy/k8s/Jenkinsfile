@@ -1,0 +1,171 @@
+
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = 'chinuvalentine/portfolio-k8s'
+        IMAGE_TAG  = "${IMAGE_NAME}:${BUILD_NUMBER}"
+        NAMESPACE  = 'portfolio'
+        DEPLOYMENT = 'my-portfolio'
+        CONTAINER  = 'portfolio-k8s'
+    }
+
+    stages {
+
+        // 1. Get source code from GitHub
+        stage('Checkout') {
+            steps {
+                checkout scm
+
+                echo 'Source code checked out successfully.'
+            }
+        }
+
+        // 2. Validate website files
+        stage('Validate Files') {
+            steps {
+                sh '''
+                    set -e
+
+                    test -s dummy/Dockerfile
+                    test -s dummy/index.html
+                    test -d dummy/css
+                    test -d dummy/js
+                    test -d dummy/assets
+
+                    echo "Website files validation successful."
+                '''
+            }
+        }
+
+        // 3. Build Docker image
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    set -e
+
+                    docker build \
+                      -t "$IMAGE_TAG" \
+                      -t "$IMAGE_NAME:latest" \
+                      -f dummy/Dockerfile \
+                      dummy/
+                '''
+            }
+        }
+
+        // 4. Test Docker image
+        stage('Test Docker Image') {
+            steps {
+                sh '''
+                    set -e
+
+                    docker run --rm "$IMAGE_TAG" \
+                      sh -c 'test -s /usr/share/nginx/html/index.html && nginx -t'
+
+                    echo "Docker image test successful."
+                '''
+            }
+        }
+
+        // 5. Push image to Docker Hub
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKER_USERNAME',
+                        passwordVariable: 'DOCKER_PASSWORD'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        set -e
+
+                        echo "$DOCKER_PASSWORD" | docker login \
+                          --username "$DOCKER_USERNAME" \
+                          --password-stdin
+
+                        docker push "$IMAGE_TAG"
+                        docker push "$IMAGE_NAME:latest"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        // 6. Deploy image to Kubernetes
+        stage('Deploy to Kubernetes') {
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'k8s-jenkins-token',
+                        variable: 'K8S_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+                        set -e
+
+                        K8S_CONFIG=$(mktemp)
+                        chmod 600 "$K8S_CONFIG"
+
+                        trap 'rm -f "$K8S_CONFIG"' EXIT
+
+                        cat > "$K8S_CONFIG" <<EOF
+apiVersion: v1
+kind: Config
+clusters:
+- name: minikube
+  cluster:
+    server: https://127.0.0.1:32776
+    certificate-authority: /home/chinu/.minikube/ca.crt
+users:
+- name: jenkins-deployer
+  user:
+    token: ${K8S_TOKEN}
+contexts:
+- name: jenkins-context
+  context:
+    cluster: minikube
+    user: jenkins-deployer
+    namespace: portfolio
+current-context: jenkins-context
+EOF
+
+                        echo "Updating Kubernetes Deployment..."
+
+                        kubectl --kubeconfig="$K8S_CONFIG" \
+                          set image deployment/$DEPLOYMENT \
+                          $CONTAINER=$IMAGE_TAG \
+                          -n "$NAMESPACE"
+
+                        echo "Waiting for Kubernetes rollout..."
+
+                        kubectl --kubeconfig="$K8S_CONFIG" \
+                          rollout status deployment/$DEPLOYMENT \
+                          -n "$NAMESPACE" \
+                          --timeout=180s
+
+                        echo "Checking application Pods..."
+
+                        kubectl --kubeconfig="$K8S_CONFIG" \
+                          get pods -n "$NAMESPACE" \
+                          -l app=portfolio-app
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Kubernetes CI/CD pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Kubernetes CI/CD pipeline failed. Check the stage logs.'
+        }
+    }
+}
+
