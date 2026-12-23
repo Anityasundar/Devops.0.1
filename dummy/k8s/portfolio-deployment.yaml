@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: my-portfolio
+  namespace: portfolio
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: portfolio-app
+
+  template:
+    metadata:
+      labels:
+        app: portfolio-app
+
+    spec:
+      containers:
+        - name: portfolio-k8s
+          image: chinuvalentine/portfolio-k8s:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
