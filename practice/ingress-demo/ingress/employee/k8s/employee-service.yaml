@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: employee-service
+  namespace: ingress-demo
+spec:
+  type: ClusterIP
+  selector:
+    app: ingress-employee
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80

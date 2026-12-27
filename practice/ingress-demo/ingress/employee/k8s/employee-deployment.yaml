@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: employee-deployment
+  namespace: ingress-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ingress-employee
+  template:
+    metadata:
+      labels:
+        app: ingress-employee
+    spec:
+      containers:
+        - name: employee-container
+          image: ingress-employee:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
