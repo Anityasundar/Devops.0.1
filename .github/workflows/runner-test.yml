@@ -9,7 +9,7 @@ on:
 
 jobs:
   runner-test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Show runner information
