@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="300" rx="20" fill="url(#bg)"/>
+  <text x="400" y="135" font-size="48" text-anchor="middle"
+        fill="white" font-family="Arial">Docker + Kubernetes</text>
+  <text x="400" y="190" font-size="25" text-anchor="middle"
+        fill="white" font-family="Arial">Build • Deploy • Scale</text>
+</svg>

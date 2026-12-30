@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysqldatabase
+  namespace: statefulset-service
+data:
+  MYSQL_DATABASE: Dvops

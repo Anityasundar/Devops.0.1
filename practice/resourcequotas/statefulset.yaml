@@ -1,0 +1,64 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  namespace: resource-limits
+
+spec:
+  serviceName: mysql-service
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: mysql-app
+
+  template:
+    metadata:
+      labels:
+        app: mysql-app
+
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.0
+
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+
+          ports:
+            - name: mysql
+              containerPort: 3306
+
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mysecret
+                  key: MYSQL_ROOT_PASSWORD
+
+
+            - name: MYSQL_DATABASE
+              valueFrom:
+                configMapKeyRef: 
+                  name: mysqldatabase
+                  key: MYSQL_DATABASE
+
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+
+  volumeClaimTemplates:
+    - metadata:
+        name: mysql-data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi

@@ -1,0 +1,44 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: #1d4ed8;
+    color: white;
+    padding: 35px 15px;
+}
+
+main {
+    padding: 30px 15px;
+}
+
+img {
+    width: 90%;
+    max-width: 650px;
+    border-radius: 12px;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+footer {
+    margin-top: 30px;
+    padding: 15px;
+    background: #1e293b;
+    color: white;
+}

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysqldatabase
+  namespace: resource-limits
+data:
+  MYSQL_DATABASE: Dvops

@@ -29,10 +29,17 @@ spec:
 
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: root
+              valueFrom:
+                secretKeyRef:
+                  name: mysecret
+                  key: MYSQL_ROOT_PASSWORD
+
 
             - name: MYSQL_DATABASE
-              value: Devops
+              valueFrom:
+                configMapKeyRef: 
+                  name: mysqldatabase
+                  key: MYSQL_DATABASE
 
           volumeMounts:
             - name: mysql-data
