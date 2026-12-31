@@ -32,6 +32,19 @@ jobs:
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
+
+      - name: Deploy updated container
+        run: |
+          docker pull ${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:sha-${{ github.sha }}
+
+          docker rm -f updatedimage || true
+
+          docker run -d \
+            --name updatedimage \
+            --restart unless-stopped \
+            -p 8085:80 \
+            ${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:sha-${{ github.sha }}
+      
         with:
           context: ./practice/k8s-dashborad-demo
           push: true
