@@ -14,7 +14,7 @@ jobs:
     steps:
       - name: Show runner information
         run: |
-          echo "Hello from GitHub Actions!"
+          echo "Hello from GitHub Actions! It's me AnityaFromLocalMachine"
           echo "Runner is working successfully."
           hostname
           whoami
