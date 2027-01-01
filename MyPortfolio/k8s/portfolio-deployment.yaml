@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: portfolio-k8s
-          image: chinuvalentine/portfolio-k8s:v1
+          image: chinuvalentine/myportfolio:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80
