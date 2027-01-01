@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: mywebsite
-          image: chinuvalentine/k8s-dashboard:v1
+          image: chinuvalentine/k8s-dashboard:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80
