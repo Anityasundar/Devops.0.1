@@ -23,7 +23,7 @@ jobs:
 
       - name: Check Docker
         run: docker info
-        
+
       - name: Check Kubernetes connection
         run: |
           whoami
@@ -46,14 +46,17 @@ jobs:
             ${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:latest
             ${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:sha-${{ github.sha }}
 
-      - name: Deploy updated container
+
+      - name: Create Kubernetes resources
         run: |
-          docker pull ${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:sha-${{ github.sha }}
+          kubectl apply -f practice/k8s-dashborad-demo/k8s/namespace.yaml
+          kubectl apply -f practice/k8s-dashborad-demo/k8s/deployment.yaml
+          kubectl apply -f practice/k8s-dashborad-demo/k8s/service.yaml
 
-          docker rm -f updatedimage || true
-
-          docker run -d \
-            --name updatedimage \
-            --restart unless-stopped \
-            -p 8085:80 \
-            ${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:sha-${{ github.sha }}
+      - name: Update K8s image
+        run: |
+          kubectl set image deployment/website \
+            mywebsite=${{ vars.DOCKERHUB_USERNAME }}/k8s-dashboard:sha-${{ github.sha }} \
+            -n k8s-demo
+          kubectl rollout status deployment/website -n k8s-demo
+            
