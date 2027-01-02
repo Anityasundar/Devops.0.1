@@ -78,6 +78,6 @@ jobs:
           script: |
             set -e
             kubectl apply -f /home/ubuntu/app/MyPortfolio/k8s/
-            kubectl set image deployment/portfolio-deployment portfolio=${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.image_tag }} -n portfolio
-            kubectl rollout status deployment/portfolio-deployment --timeout=120s
+            kubectl set image deployment/my-portfolio portfolio-k8s=${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.image_tag }} -n portfolio
+            kubectl rollout status deployment/my-portfolio -n portfolio --timeout=120s
             echo "Live URL: http://${{ secrets.EC2_HOST }}:30080"
