@@ -9,7 +9,11 @@ on:
       - 'MyPortfolio/**'
       - '.github/workflows/portfolio-ci.yml'
 
-  workflow_dispatch:
+  workflow_dispatch: null
+
+concurrency:
+  group: portfolio-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
